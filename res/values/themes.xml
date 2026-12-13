@@ -17,25 +17,29 @@
 
 <resources>
 
-    <style name="Theme" parent="@android:style/Theme.Material.Light.DarkActionBar">
-        <item name="android:colorPrimary">@color/calculator_primary_color</item>
-        <item name="android:colorAccent">@color/calculator_accent_color</item>
-        <item name="android:statusBarColor">@color/calculator_accent_color</item>
+    <style name="BaseTheme" parent="@android:style/Theme.Material.Light">
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+    </style>
+
+    <style name="Theme" parent="BaseTheme">
+        <item name="android:colorPrimary">@color/display_background_color</item>
+        <item name="android:colorAccent">@color/calculator_primary_color</item>
+        <item name="android:windowBackground">@color/pad_background_color</item>
         <item name="android:windowSoftInputMode">stateAlwaysHidden</item>
     </style>
 
     <style name="Theme.Calculator">
+        <item name="android:windowBackground">@color/display_background_color</item>
         <item name="android:windowActionBar">false</item>
         <item name="android:windowActionModeOverlay">true</item>
         <item name="android:windowContentOverlay">@null</item>
         <item name="android:windowNoTitle">true</item>
         <item name="android:layoutDirection">ltr</item>
-        <item name="android:windowOptOutEdgeToEdgeEnforcement">true</item>
     </style>
 
     <style name="Theme.Licenses">
         <item name="android:title">@string/menu_licenses</item>
-        <item name="android:windowOptOutEdgeToEdgeEnforcement">true</item>
     </style>
 
 </resources>

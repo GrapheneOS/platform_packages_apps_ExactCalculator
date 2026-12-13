@@ -15,24 +15,21 @@
   limitations under the License.
   -->
 
-<ripple xmlns:android="http://schemas.android.com/apk/res/android"
-    android:color="@color/pad_button_advanced_ripple_color">
-    <item android:id="@android:id/mask">
-        <shape android:shape="rectangle">
-            <corners android:radius="4dip" />
-            <solid android:color="@android:color/white" />
-        </shape>
-    </item>
-    <item>
-        <selector
-            android:enterFadeDuration="@android:integer/config_longAnimTime"
-            android:exitFadeDuration="@android:integer/config_longAnimTime">
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android"
+    android:paddingMode="stack">
+    <item android:drawable="@drawable/pad_button_advanced_background" />
+    <item
+        android:left="@dimen/pad_button_inset"
+        android:top="@dimen/pad_button_inset"
+        android:right="@dimen/pad_button_inset"
+        android:bottom="@dimen/pad_button_inset">
+        <selector>
             <item android:state_selected="true">
-                <shape android:shape="rectangle">
-                    <corners android:radius="4dip" />
-                    <solid android:color="@color/pad_button_advanced_ripple_color" />
+                <shape>
+                    <stroke android:width="2dp" android:color="@color/calculator_primary_color" />
+                    <corners android:radius="@dimen/pad_button_radius" />
                 </shape>
             </item>
         </selector>
     </item>
-</ripple>
+</layer-list>

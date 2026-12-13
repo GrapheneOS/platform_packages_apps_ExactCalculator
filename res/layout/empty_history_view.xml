@@ -25,7 +25,10 @@
         android:layout_height="wrap_content"
         android:layout_gravity="center"
         android:drawableTop="@drawable/ic_history_grey600_48dp"
+        android:drawableTint="@color/display_result_text_color"
+        android:drawablePadding="8dp"
         android:text="@string/no_history"
+        android:textColor="@color/display_result_text_color"
         android:textSize="20sp" />
 
 </FrameLayout>

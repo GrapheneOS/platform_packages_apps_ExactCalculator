@@ -23,16 +23,8 @@
 
     <include layout="@layout/display" />
 
-    <include layout="@layout/pad_advanced" />
+    <include layout="@layout/pad_advanced_4x3" />
 
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="0dip"
-        android:layout_weight="500">
-
-        <include layout="@layout/pad_numeric"/>
-        <include layout="@layout/pad_operator" />
-
-    </LinearLayout>
+    <include layout="@layout/pad_numeric" />
 
 </LinearLayout>

@@ -17,6 +17,7 @@ public class Licenses extends Activity {
         webView.loadUrl(LICENSE_URL);
 
         setContentView(webView);
+        findViewById(android.R.id.content).setOnApplyWindowInsetsListener(Calculator::applyInsets);
     }
 
     @Override

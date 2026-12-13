@@ -40,7 +40,7 @@ import android.content.ClipData;
 import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.res.Resources;
-import android.graphics.Color;
+import android.graphics.Insets;
 import android.graphics.Rect;
 import android.net.Uri;
 import android.os.Bundle;
@@ -67,6 +67,7 @@ import android.view.View.OnLongClickListener;
 import android.view.ViewAnimationUtils;
 import android.view.ViewGroupOverlay;
 import android.view.ViewTreeObserver;
+import android.view.WindowInsets;
 import android.view.animation.AccelerateDecelerateInterpolator;
 import android.widget.HorizontalScrollView;
 import android.widget.TextView;
@@ -274,8 +275,7 @@ public class Calculator extends Activity
     private String mUnprocessedChars = null;
 
     // Color to highlight unprocessed characters from physical keyboard.
-    // TODO: should probably match this to the error color?
-    private ForegroundColorSpan mUnprocessedColorSpan = new ForegroundColorSpan(Color.RED);
+    private ForegroundColorSpan mUnprocessedColorSpan;
 
     // Whether the display is one line.
     private boolean mIsOneLine;
@@ -352,11 +352,21 @@ public class Calculator extends Activity
         }
     }
 
+    // Inset the content frame so the calculator and draggable history use the same bounds.
+    static WindowInsets applyInsets(View view, WindowInsets insets) {
+        final Insets bars = insets.getInsets(
+                WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout());
+        view.setPadding(bars.left, bars.top, bars.right, bars.bottom);
+        return WindowInsets.CONSUMED;
+    }
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
+        mUnprocessedColorSpan = new ForegroundColorSpan(getColor(R.color.calculator_error_color));
         setContentView(R.layout.activity_calculator_main);
+        findViewById(android.R.id.content).setOnApplyWindowInsetsListener(Calculator::applyInsets);
         setActionBar((Toolbar) findViewById(R.id.toolbar));
 
         // Hide all default options in the ActionBar.
@@ -384,12 +394,8 @@ public class Calculator extends Activity
         mPadViewPager = (ViewPager) findViewById(R.id.pad_pager);
         mDeleteButton = findViewById(R.id.del);
         mClearButton = findViewById(R.id.clr);
-        final View numberPad = findViewById(R.id.pad_numeric);
-        mEqualButton = numberPad.findViewById(R.id.eq);
-        if (mEqualButton == null || mEqualButton.getVisibility() != View.VISIBLE) {
-            mEqualButton = findViewById(R.id.pad_operator).findViewById(R.id.eq);
-        }
-        final TextView decimalPointButton = (TextView) numberPad.findViewById(R.id.dec_point);
+        mEqualButton = findViewById(R.id.eq);
+        final TextView decimalPointButton = findViewById(R.id.dec_point);
         decimalPointButton.setText(getDecimalSeparator());
 
         mInverseToggle = (TextView) findViewById(R.id.toggle_inv);
@@ -520,14 +526,11 @@ public class Calculator extends Activity
                         ContextCompat.getColor(this, R.color.calculator_error_color);
                 mFormulaText.setTextColor(errorColor);
                 mResultText.setTextColor(errorColor);
-                getWindow().setStatusBarColor(errorColor);
             } else if (mCurrentState != CalculatorState.RESULT) {
                 mFormulaText.setTextColor(
                         ContextCompat.getColor(this, R.color.display_formula_text_color));
                 mResultText.setTextColor(
                         ContextCompat.getColor(this, R.color.display_result_text_color));
-                getWindow().setStatusBarColor(
-                        ContextCompat.getColor(this, R.color.calculator_statusbar_color));
             }
 
             invalidateOptionsMenu();
