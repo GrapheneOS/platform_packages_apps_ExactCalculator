@@ -15,7 +15,7 @@
   limitations under the License.
   -->
 
-<com.android.calculator2.CalculatorDisplay
+<LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/display"
     android:layout_width="match_parent"
@@ -45,6 +45,8 @@
                 android:layout_height="match_parent"
                 android:layout_gravity="bottom|end"
                 android:ellipsize="none"
+                android:hint="@string/digit_0"
+                android:textColorHint="@color/display_result_text_color"
                 android:gravity="bottom|end"
                 android:longClickable="true"
                 android:singleLine="true"
@@ -66,4 +68,4 @@
 
     </FrameLayout>
 
-</com.android.calculator2.CalculatorDisplay>
+</LinearLayout>

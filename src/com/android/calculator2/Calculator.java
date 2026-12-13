@@ -31,7 +31,6 @@ import android.animation.AnimatorListenerAdapter;
 import android.animation.AnimatorSet;
 import android.animation.ObjectAnimator;
 import android.animation.PropertyValuesHolder;
-import android.app.ActionBar;
 import android.app.Activity;
 import android.app.Fragment;
 import android.app.FragmentManager;
@@ -151,10 +150,6 @@ public class Calculator extends Activity
      */
     private static final String KEY_EVAL_STATE = NAME + "_eval_state";
     private static final String KEY_INVERSE_MODE = NAME + "_inverse_mode";
-    /**
-     * Associated value is an boolean holding the visibility state of the toolbar.
-     */
-    private static final String KEY_SHOW_TOOLBAR = NAME + "_show_toolbar";
 
     private final ViewTreeObserver.OnPreDrawListener mPreDrawListener =
             new ViewTreeObserver.OnPreDrawListener() {
@@ -248,8 +243,7 @@ public class Calculator extends Activity
     private CalculatorState mCurrentState;
     private Evaluator mEvaluator;
 
-    private CalculatorDisplay mDisplayView;
-    private TextView mModeView;
+    private View mDisplayView;
     private CalculatorFormula mFormulaText;
     private CalculatorResult mResultText;
     private HorizontalScrollView mFormulaContainer;
@@ -302,7 +296,6 @@ public class Calculator extends Activity
 
     /**
      * Restore Evaluator state and mCurrentState from savedInstanceState.
-     * Return true if the toolbar should be visible.
      */
     private void restoreInstanceState(Bundle savedInstanceState) {
         final CalculatorState savedState = CalculatorState.values()[
@@ -322,11 +315,6 @@ public class Calculator extends Activity
                 mCurrentState = CalculatorState.INPUT;
                 mEvaluator.clearMain();
             }
-        }
-        if (savedInstanceState.getBoolean(KEY_SHOW_TOOLBAR, true)) {
-            showAndMaybeHideToolbar();
-        } else {
-            mDisplayView.hideToolbar();
         }
         onInverseToggled(savedInstanceState.getBoolean(KEY_INVERSE_MODE));
         // TODO: We're currently not saving and restoring scroll position.
@@ -372,17 +360,8 @@ public class Calculator extends Activity
         // Hide all default options in the ActionBar.
         getActionBar().setDisplayOptions(0);
 
-        // Ensure the toolbar stays visible while the options menu is displayed.
-        getActionBar().addOnMenuVisibilityListener(new ActionBar.OnMenuVisibilityListener() {
-            @Override
-            public void onMenuVisibilityChanged(boolean isVisible) {
-                mDisplayView.setForceToolbarVisible(isVisible);
-            }
-        });
-
         mMainCalculator = findViewById(R.id.main_calculator);
-        mDisplayView = (CalculatorDisplay) findViewById(R.id.display);
-        mModeView = (TextView) findViewById(R.id.mode);
+        mDisplayView = findViewById(R.id.display);
         mFormulaText = (CalculatorFormula) findViewById(R.id.formula);
         mResultText = (CalculatorResult) findViewById(R.id.result);
         mFormulaContainer = (HorizontalScrollView) findViewById(R.id.formula_container);
@@ -399,7 +378,7 @@ public class Calculator extends Activity
         decimalPointButton.setText(getDecimalSeparator());
 
         mInverseToggle = (TextView) findViewById(R.id.toggle_inv);
-        mModeToggle = (TextView) findViewById(R.id.toggle_mode);
+        mModeToggle = findViewById(R.id.toggle_mode);
 
         mIsOneLine = mResultText.getVisibility() == View.INVISIBLE;
 
@@ -437,7 +416,6 @@ public class Calculator extends Activity
         } else {
             mCurrentState = CalculatorState.INPUT;
             mEvaluator.clearMain();
-            showAndMaybeHideToolbar();
             onInverseToggled(false);
         }
         restoreDisplay();
@@ -446,9 +424,6 @@ public class Calculator extends Activity
     @Override
     protected void onResume() {
         super.onResume();
-        if (mDisplayView.isToolbarVisible()) {
-            showAndMaybeHideToolbar();
-        }
         // If HistoryFragment is showing, hide the main Calculator elements from accessibility.
         // This is because Talkback does not use visibility as a cue for RelativeLayout elements,
         // and RelativeLayout is the base class of DragLayout.
@@ -479,13 +454,12 @@ public class Calculator extends Activity
         }
         outState.putByteArray(KEY_EVAL_STATE, byteArrayStream.toByteArray());
         outState.putBoolean(KEY_INVERSE_MODE, mInverseToggle.isSelected());
-        outState.putBoolean(KEY_SHOW_TOOLBAR, mDisplayView.isToolbarVisible());
         // We must wait for asynchronous writes to complete, since outState may contain
         // references to expressions being written.
         mEvaluator.waitForWrites();
     }
 
-    // Set the state, updating delete label and display colors.
+    // Set the state and update display colors.
     // This restores display positions on moving to INPUT.
     // But movement/animation for moving to RESULT has already been done.
     private void setState(CalculatorState state) {
@@ -496,15 +470,6 @@ public class Calculator extends Activity
                 restoreDisplayPositions();
             }
             mCurrentState = state;
-
-            if (mCurrentState == CalculatorState.RESULT) {
-                // No longer do this for ERROR; allow mistakes to be corrected.
-                mDeleteButton.setVisibility(View.GONE);
-                mClearButton.setVisibility(View.VISIBLE);
-            } else {
-                mDeleteButton.setVisibility(View.VISIBLE);
-                mClearButton.setVisibility(View.GONE);
-            }
 
             if (mIsOneLine) {
                 if (mCurrentState == CalculatorState.RESULT
@@ -714,19 +679,11 @@ public class Calculator extends Activity
      * @param degreeMode {@code true} if in degree mode
      */
     private void onModeChanged(boolean degreeMode) {
-        if (degreeMode) {
-            mModeView.setText(R.string.mode_deg);
-            mModeView.setContentDescription(getString(R.string.desc_mode_deg));
-
-            mModeToggle.setText(R.string.mode_rad);
-            mModeToggle.setContentDescription(getString(R.string.desc_switch_rad));
-        } else {
-            mModeView.setText(R.string.mode_rad);
-            mModeView.setContentDescription(getString(R.string.desc_mode_rad));
-
-            mModeToggle.setText(R.string.mode_deg);
-            mModeToggle.setContentDescription(getString(R.string.desc_switch_deg));
-        }
+        mModeToggle.setText(degreeMode ? R.string.mode_deg : R.string.mode_rad);
+        mModeToggle.setStateDescription(getString(
+                degreeMode ? R.string.desc_mode_deg : R.string.desc_mode_rad));
+        mModeToggle.setContentDescription(getString(
+                degreeMode ? R.string.desc_switch_rad : R.string.desc_switch_deg));
     }
 
     private void removeHistoryFragment() {
@@ -798,29 +755,6 @@ public class Calculator extends Activity
         }
     }
 
-    /**
-     * Show the toolbar.
-     * Automatically hide it again if it's not relevant to current formula.
-     */
-    private void showAndMaybeHideToolbar() {
-        final boolean shouldBeVisible =
-                mCurrentState == CalculatorState.INPUT && mEvaluator.hasTrigFuncs();
-        mDisplayView.showToolbar(!shouldBeVisible);
-    }
-
-    /**
-     * Display or hide the toolbar depending on calculator state.
-     */
-    private void showOrHideToolbar() {
-        final boolean shouldBeVisible =
-                mCurrentState == CalculatorState.INPUT && mEvaluator.hasTrigFuncs();
-        if (shouldBeVisible) {
-            mDisplayView.showToolbar(false);
-        } else {
-            mDisplayView.hideToolbar();
-        }
-    }
-
     public void onButtonClick(View view) {
         // Any animation is ended before we get here.
         mCurrentButton = view;
@@ -839,11 +773,9 @@ public class Calculator extends Activity
                 break;
             case R.id.clr:
                 onClear();
-                return;  // Toolbar visibility adjusted at end of animation.
+                return;
             case R.id.toggle_inv:
-                final boolean selected = !mInverseToggle.isSelected();
-                mInverseToggle.setSelected(selected);
-                onInverseToggled(selected);
+                onInverseToggled(!mInverseToggle.isSelected());
                 if (mCurrentState == CalculatorState.RESULT) {
                     mResultText.redisplay();   // In case we cancelled reevaluation.
                 }
@@ -860,8 +792,6 @@ public class Calculator extends Activity
                 // In input mode, we reinterpret already entered trig functions.
                 mEvaluator.setDegreeMode(mode);
                 onModeChanged(mode);
-                // Show the toolbar to highlight the mode change.
-                showAndMaybeHideToolbar();
                 setState(CalculatorState.INPUT);
                 mResultText.clear();
                 if (!haveUnprocessed()) {
@@ -880,7 +810,6 @@ public class Calculator extends Activity
                 }
                 break;
         }
-        showOrHideToolbar();
     }
 
     void redisplayFormula() {
@@ -1009,7 +938,6 @@ public class Calculator extends Activity
         // Note that we handle keyboard delete exactly like the delete button.  For
         // example the delete button can be used to delete a character from an incomplete
         // function name typed on a physical keyboard.
-        // This should be impossible in RESULT state.
         // If there is an in-progress explicit evaluation, just cancel it and return.
         if (cancelIfEvaluating(false)) return;
         setState(CalculatorState.INPUT);
@@ -1101,7 +1029,6 @@ public class Calculator extends Activity
             @Override
             public void onAnimationEnd(Animator animation) {
                 onClearAnimationEnd();
-                showOrHideToolbar();
             }
         });
     }
@@ -1308,7 +1235,6 @@ public class Calculator extends Activity
     /* Begin override DragCallback methods */
 
     public void onStartDraggingOpen() {
-        mDisplayView.hideToolbar();
         showHistoryFragment();
     }
 
@@ -1502,12 +1428,10 @@ public class Calculator extends Activity
             // There are characters left, but we can't convert them to button presses.
             mUnprocessedChars = moreChars.substring(current);
             redisplayAfterFormulaChange();
-            showOrHideToolbar();
             return;
         }
         mUnprocessedChars = null;
         redisplayAfterFormulaChange();
-        showOrHideToolbar();
     }
 
     private void clearIfNotInputState() {

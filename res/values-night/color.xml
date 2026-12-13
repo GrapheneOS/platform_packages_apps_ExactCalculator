@@ -21,7 +21,6 @@
     <color name="calculator_error_color">@android:color/system_error_dark</color>
     <color name="display_background_color">@android:color/system_surface_container_high_dark</color>
     <color name="display_formula_text_color">@android:color/system_on_surface_dark</color>
-    <color name="display_result_text_color">@android:color/system_on_surface_variant_dark</color>
     <color name="pad_background_color">@android:color/system_surface_dark</color>
     <color name="pad_button_color">@android:color/system_surface_container_dark</color>
     <color name="pad_operator_color">@android:color/system_primary_container_dark</color>

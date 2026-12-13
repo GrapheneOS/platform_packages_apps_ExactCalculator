@@ -21,7 +21,6 @@
     <color name="calculator_error_color">@android:color/system_error_light</color>
     <color name="display_background_color">@android:color/system_surface_container_high_light</color>
     <color name="display_formula_text_color">@android:color/system_on_surface_light</color>
-    <color name="display_result_text_color">@android:color/system_on_surface_variant_light</color>
     <color name="pad_background_color">@android:color/system_surface_light</color>
     <color name="pad_button_color">@android:color/system_surface_container_light</color>
     <color name="pad_operator_color">@android:color/system_primary_container_light</color>
@@ -31,6 +30,7 @@
     <color name="pad_advanced_color">@android:color/system_surface_container_low_light</color>
 
     <color name="pad_button_advanced_text_color">@color/calculator_primary_color</color>
-    <color name="display_result_exponent_text_color">@color/calculator_primary_color</color>
+    <color name="display_result_text_color">@color/calculator_primary_color</color>
+    <color name="display_result_exponent_text_color">@color/display_formula_text_color</color>
     <color name="empty_history_color">@color/pad_background_color</color>
 </resources>
