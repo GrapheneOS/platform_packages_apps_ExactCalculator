@@ -20,7 +20,6 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/pad_advanced"
     style="@style/PadLayoutStyle.Advanced"
-    android:background="@color/pad_advanced_background_color"
     app:rowCount="4"
     app:columnCount="4">
 
@@ -31,15 +30,8 @@
         android:contentDescription="@string/desc_inv_off"
         android:text="@string/inv"
         app:layout_row="0"
-        app:layout_column="0" />
-
-    <Button
-        android:id="@+id/toggle_mode"
-        style="@style/PadButtonStyle.Advanced.Text"
-        android:contentDescription="@string/desc_switch_deg"
-        android:text="@string/mode_deg"
-        app:layout_row="0"
-        app:layout_column="1" />
+        app:layout_column="0"
+        app:layout_columnSpan="2" />
 
     <Button
         android:id="@+id/op_pct"
@@ -47,7 +39,8 @@
         android:contentDescription="@string/desc_op_pct"
         android:text="@string/op_pct"
         app:layout_row="0"
-        app:layout_column="2" />
+        app:layout_column="2"
+        app:layout_columnSpan="2" />
 
     <Button
         android:id="@+id/fun_sin"

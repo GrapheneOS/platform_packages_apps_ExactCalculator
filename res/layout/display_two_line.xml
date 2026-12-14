@@ -15,13 +15,12 @@
   limitations under the License.
   -->
 
-<com.android.calculator2.CalculatorDisplay
+<LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/display"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="@color/display_background_color"
-    android:elevation="4dip"
+    android:background="@drawable/display_background"
     android:orientation="vertical">
 
     <include layout="@layout/toolbar" />
@@ -33,12 +32,14 @@
         android:overScrollMode="never"
         android:scrollbars="none">
 
-       <com.android.calculator2.CalculatorFormula
+        <com.android.calculator2.CalculatorFormula
             android:id="@+id/formula"
             style="@style/DisplayTextStyle.Formula"
             android:layout_width="wrap_content"
             android:layout_height="match_parent"
             android:ellipsize="none"
+            android:hint="@string/digit_0"
+            android:textColorHint="@color/display_result_text_color"
             android:maxLines="1"
             android:textColor="@color/display_formula_text_color" />
 
@@ -53,4 +54,4 @@
         android:singleLine="true"
         android:textColor="@color/display_result_text_color" />
 
-</com.android.calculator2.CalculatorDisplay>
+</LinearLayout>

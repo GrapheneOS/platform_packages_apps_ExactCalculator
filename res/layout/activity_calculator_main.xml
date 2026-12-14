@@ -18,6 +18,7 @@
 <com.android.calculator2.DragLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/drag_layout"
+    android:background="@color/pad_background_color"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
@@ -27,6 +28,7 @@
 
     <FrameLayout
         android:id="@+id/history_frame"
+        android:background="@color/display_background_color"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:visibility="invisible" />

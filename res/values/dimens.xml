@@ -19,6 +19,8 @@
 
     <!-- The margin between the pad pages when displayed using a view pager. -->
     <dimen name="pad_page_margin">24dip</dimen>
+    <dimen name="pad_button_inset">1dp</dimen>
+    <dimen name="pad_button_radius">8dp</dimen>
 
     <dimen name="history_divider_padding">14dip</dimen>
 

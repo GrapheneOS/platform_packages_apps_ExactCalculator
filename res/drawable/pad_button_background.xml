@@ -15,5 +15,14 @@
   limitations under the License.
   -->
 
-<ripple xmlns:android="http://schemas.android.com/apk/res/android"
-    android:color="@color/pad_button_ripple_color" />
+<inset xmlns:android="http://schemas.android.com/apk/res/android"
+    android:inset="@dimen/pad_button_inset">
+    <ripple android:color="?android:attr/colorControlHighlight">
+        <item>
+            <shape>
+                <solid android:color="@color/pad_button_color" />
+                <corners android:radius="@dimen/pad_button_radius" />
+            </shape>
+        </item>
+    </ripple>
+</inset>

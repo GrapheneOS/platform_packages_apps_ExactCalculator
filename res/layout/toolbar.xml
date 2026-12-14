@@ -20,14 +20,24 @@
     android:id="@+id/toolbar"
     android:layout_width="match_parent"
     android:layout_height="?android:attr/actionBarSize"
-    android:layout_gravity="top">
+    android:layout_gravity="top"
+    android:background="@color/display_background_color"
+    android:outlineProvider="none"
+    android:translationZ="1dp">
 
-    <TextView
-        android:id="@+id/mode"
+    <Button
+        android:id="@+id/toggle_mode"
+        style="@android:style/Widget.Material.Button.Borderless"
         android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
+        android:layout_height="48dp"
+        android:background="@drawable/angle_mode_background"
         android:fontFamily="sans-serif-medium"
+        android:gravity="center"
+        android:minWidth="64dp"
+        android:onClick="onButtonClick"
+        android:paddingHorizontal="14dp"
         android:textAllCaps="true"
-        android:textSize="16sp" />
+        android:textColor="@color/pad_operator_text_color"
+        android:textSize="14sp" />
 
 </Toolbar>

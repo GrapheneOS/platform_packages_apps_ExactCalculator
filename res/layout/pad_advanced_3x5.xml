@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Copyright (C) 2015 The Android Open Source Project
+  Copyright (C) 2016 The Android Open Source Project
 
   Licensed under the Apache License, Version 2.0 (the "License");
   you may not use this file except in compliance with the License.
@@ -20,7 +20,6 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/pad_advanced"
     style="@style/PadLayoutStyle.Advanced"
-    android:background="@color/pad_advanced_background_color"
     app:rowCount="5"
     app:columnCount="3">
 
@@ -31,15 +30,8 @@
         android:contentDescription="@string/desc_inv_off"
         android:text="@string/inv"
         app:layout_row="0"
-        app:layout_column="0" />
-
-    <Button
-        android:id="@+id/toggle_mode"
-        style="@style/PadButtonStyle.Advanced.Text"
-        android:contentDescription="@string/desc_switch_deg"
-        android:text="@string/mode_deg"
-        app:layout_row="0"
-        app:layout_column="1" />
+        app:layout_column="0"
+        app:layout_columnSpan="2" />
 
     <Button
         android:id="@+id/op_pct"
