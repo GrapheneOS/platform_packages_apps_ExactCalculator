@@ -57,6 +57,7 @@ import android.util.Log;
 import android.util.Property;
 import android.view.ActionMode;
 import android.view.KeyCharacterMap;
+import android.view.HapticFeedbackConstants;
 import android.view.KeyEvent;
 import android.view.Menu;
 import android.view.MenuItem;
@@ -766,21 +767,32 @@ public class Calculator extends Activity
         final int id = view.getId();
         switch (id) {
             case R.id.eq:
-                onEquals();
+                // A successful evaluation confirms and an error rejects, from onResult() and
+                // onError(). Only tap here when there is nothing to evaluate, so a single press
+                // never produces two pulses back to back.
+                if (!onEquals()) {
+                    view.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);
+                }
                 break;
             case R.id.del:
+                view.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);
                 onDelete();
                 break;
             case R.id.clr:
+                view.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);
                 onClear();
                 return;
             case R.id.toggle_inv:
-                onInverseToggled(!mInverseToggle.isSelected());
+                final boolean showInverse = !mInverseToggle.isSelected();
+                view.performHapticFeedback(showInverse
+                        ? HapticFeedbackConstants.TOGGLE_ON : HapticFeedbackConstants.TOGGLE_OFF);
+                onInverseToggled(showInverse);
                 if (mCurrentState == CalculatorState.RESULT) {
                     mResultText.redisplay();   // In case we cancelled reevaluation.
                 }
                 break;
             case R.id.toggle_mode:
+                view.performHapticFeedback(HapticFeedbackConstants.SEGMENT_TICK);
                 cancelIfEvaluating(false);
                 final boolean mode = !mEvaluator.getDegreeMode(Evaluator.MAIN_INDEX);
                 if (mCurrentState == CalculatorState.RESULT
@@ -799,6 +811,7 @@ public class Calculator extends Activity
                 }
                 return;
             default:
+                view.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);
                 cancelIfEvaluating(false);
                 if (haveUnprocessed()) {
                     // For consistency, append as uninterpreted characters.
@@ -920,17 +933,24 @@ public class Calculator extends Activity
         return mUnprocessedChars != null && !mUnprocessedChars.isEmpty();
     }
 
-    private void onEquals() {
+    /**
+     * @return {@code true} if an explicit evaluation (or syntax error) was started, in which case
+     *         onResult() or onError() will provide the feedback.
+     */
+    private boolean onEquals() {
         // Ignore if in non-INPUT state, or if there are no operators.
         if (mCurrentState == CalculatorState.INPUT) {
             if (haveUnprocessed()) {
                 setState(CalculatorState.EVALUATE);
                 onError(Evaluator.MAIN_INDEX, R.string.error_syntax);
+                return true;
             } else if (mEvaluator.getExpr(Evaluator.MAIN_INDEX).hasInterestingOps()) {
                 setState(CalculatorState.EVALUATE);
                 mEvaluator.requireResult(Evaluator.MAIN_INDEX, this, mResultText);
+                return true;
             }
         }
+        return false;
     }
 
     private void onDelete() {
@@ -1041,6 +1061,7 @@ public class Calculator extends Activity
         }
         if (mCurrentState == CalculatorState.EVALUATE) {
             setState(CalculatorState.ANIMATE);
+            mResultText.performHapticFeedback(HapticFeedbackConstants.REJECT);
             mResultText.announceForAccessibility(getResources().getString(errorResourceId));
             reveal(mCurrentButton, R.color.calculator_error_color,
                     new AnimatorListenerAdapter() {
@@ -1107,6 +1128,7 @@ public class Calculator extends Activity
         }
 
         if (animate) {
+            mResultText.performHapticFeedback(HapticFeedbackConstants.CONFIRM);
             mResultText.announceForAccessibility(getResources().getString(R.string.desc_eq));
             mResultText.announceForAccessibility(mResultText.getText());
             setState(CalculatorState.ANIMATE);
