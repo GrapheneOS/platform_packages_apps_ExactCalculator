@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- View tag holding a view's own padding before window insets are added to it. -->
+    <item name="inset_base_padding" type="id" />
+</resources>

@@ -65,6 +65,7 @@ import android.view.MotionEvent;
 import android.view.View;
 import android.view.View.OnLongClickListener;
 import android.view.ViewAnimationUtils;
+import android.view.ViewGroup;
 import android.view.ViewGroupOverlay;
 import android.view.ViewTreeObserver;
 import android.view.WindowInsets;
@@ -349,13 +350,45 @@ public class Calculator extends Activity
         return WindowInsets.CONSUMED;
     }
 
+    /**
+     * Keep the calculator clear of system bars and display cutouts while letting each section's
+     * background run to the screen edges. The status bar area takes the display color from the
+     * window background; side and bottom insets are added to the display, the pads and the
+     * history panel themselves, so no strip of mismatched color appears beside the keypad.
+     */
+    private WindowInsets applyCalculatorInsets(View content, WindowInsets insets) {
+        final Insets bars = insets.getInsets(
+                WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout());
+        content.setPadding(0, bars.top, 0, 0);
+
+        final ViewGroup main = findViewById(R.id.main_calculator);
+        for (int i = 0; i < main.getChildCount(); i++) {
+            addInsetPadding(main.getChildAt(i), bars.left, 0, bars.right, 0);
+        }
+        addInsetPadding(main, 0, 0, 0, bars.bottom);
+        addInsetPadding(findViewById(R.id.history_frame), bars.left, 0, bars.right, bars.bottom);
+        return WindowInsets.CONSUMED;
+    }
+
+    // Insets can be dispatched repeatedly, so always add them to the view's own padding.
+    private static void addInsetPadding(View view, int left, int top, int right, int bottom) {
+        int[] base = (int[]) view.getTag(R.id.inset_base_padding);
+        if (base == null) {
+            base = new int[] { view.getPaddingLeft(), view.getPaddingTop(),
+                    view.getPaddingRight(), view.getPaddingBottom() };
+            view.setTag(R.id.inset_base_padding, base);
+        }
+        view.setPadding(base[0] + left, base[1] + top, base[2] + right, base[3] + bottom);
+    }
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
         mUnprocessedColorSpan = new ForegroundColorSpan(getColor(R.color.calculator_error_color));
         setContentView(R.layout.activity_calculator_main);
-        findViewById(android.R.id.content).setOnApplyWindowInsetsListener(Calculator::applyInsets);
+        findViewById(android.R.id.content).setOnApplyWindowInsetsListener(
+                this::applyCalculatorInsets);
         setActionBar((Toolbar) findViewById(R.id.toolbar));
 
         // Hide all default options in the ActionBar.
