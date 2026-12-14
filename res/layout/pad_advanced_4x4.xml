@@ -20,7 +20,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/pad_advanced"
     style="@style/PadLayoutStyle.Advanced"
-    app:rowCount="3"
+    app:rowCount="4"
     app:columnCount="4">
 
     <Button
@@ -30,7 +30,8 @@
         android:contentDescription="@string/desc_inv_off"
         android:text="@string/inv"
         app:layout_row="0"
-        app:layout_column="0" />
+        app:layout_column="0"
+        app:layout_columnSpan="2" />
 
     <Button
         android:id="@+id/op_pct"
@@ -38,33 +39,8 @@
         android:contentDescription="@string/desc_op_pct"
         android:text="@string/op_pct"
         app:layout_row="0"
-        app:layout_column="1" />
-
-    <Button
-        android:id="@+id/op_sqrt"
-        style="@style/PadButtonStyle.Advanced"
-        android:contentDescription="@string/desc_op_sqrt"
-        android:text="@string/op_sqrt"
-        app:layout_row="0"
-        app:layout_column="2" />
-
-    <Button
-        android:id="@+id/op_sqr"
-        style="@style/PadButtonStyle.Advanced"
-        android:contentDescription="@string/desc_op_sqr"
-        android:fontFamily="sans-serif-medium"
-        android:text="@string/op_sqr"
-        android:visibility="gone"
-        app:layout_row="0"
-        app:layout_column="2" />
-
-    <Button
-        android:id="@+id/op_pow"
-        style="@style/PadButtonStyle.Advanced"
-        android:contentDescription="@string/desc_op_pow"
-        android:text="@string/op_pow"
-        app:layout_row="0"
-        app:layout_column="3" />
+        app:layout_column="2"
+        app:layout_columnSpan="2" />
 
     <Button
         android:id="@+id/fun_sin"
@@ -178,6 +154,48 @@
         android:contentDescription="@string/desc_const_e"
         android:text="@string/const_e"
         app:layout_row="2"
+        app:layout_column="3" />
+
+    <Button
+        android:id="@+id/lparen"
+        style="@style/PadButtonStyle.Advanced"
+        android:contentDescription="@string/desc_lparen"
+        android:text="@string/lparen"
+        app:layout_row="3"
+        app:layout_column="0" />
+
+    <Button
+        android:id="@+id/rparen"
+        style="@style/PadButtonStyle.Advanced"
+        android:contentDescription="@string/desc_rparen"
+        android:text="@string/rparen"
+        app:layout_row="3"
+        app:layout_column="1" />
+
+    <Button
+        android:id="@+id/op_sqrt"
+        style="@style/PadButtonStyle.Advanced"
+        android:contentDescription="@string/desc_op_sqrt"
+        android:text="@string/op_sqrt"
+        app:layout_row="3"
+        app:layout_column="2" />
+
+    <Button
+        android:id="@+id/op_sqr"
+        style="@style/PadButtonStyle.Advanced"
+        android:contentDescription="@string/desc_op_sqr"
+        android:fontFamily="sans-serif-medium"
+        android:text="@string/op_sqr"
+        android:visibility="gone"
+        app:layout_row="3"
+        app:layout_column="2" />
+
+    <Button
+        android:id="@+id/op_pow"
+        style="@style/PadButtonStyle.Advanced"
+        android:contentDescription="@string/desc_op_pow"
+        android:text="@string/op_pow"
+        app:layout_row="3"
         app:layout_column="3" />
 
 </androidx.gridlayout.widget.GridLayout>

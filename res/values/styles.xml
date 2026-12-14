@@ -134,8 +134,12 @@
     </style>
 
     <style name="PadLayoutStyle.Numeric">
-        <item name="android:paddingStart">8dp</item>
-        <item name="android:paddingEnd">28dp</item>
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_weight">3</item>
+        <item name="android:paddingVertical">4dp</item>
+    </style>
+    <style name="PadLayoutStyle.Operator">
+        <item name="android:layout_width">0dp</item>
         <item name="android:paddingVertical">4dp</item>
     </style>
 

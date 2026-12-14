@@ -29,10 +29,14 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="0dip"
-        android:layout_weight="1">
+        android:layout_weight="1"
+        android:paddingStart="12dp">
 
         <include layout="@layout/pad_numeric" />
-        <include layout="@layout/pad_advanced_3x4" />
+
+        <include layout="@layout/pad_operator" />
+
+        <include layout="@layout/pad_advanced" />
 
     </LinearLayout>
 

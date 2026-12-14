@@ -48,11 +48,5 @@
         <item name="android:paddingTop">12dp</item>
     </style>
 
-    <style name="PadLayoutStyle.Numeric">
-        <item name="android:layout_height">0dp</item>
-        <item name="android:layout_weight">6</item>
-        <item name="android:paddingHorizontal">12dp</item>
-        <item name="android:paddingBottom">12dp</item>
-    </style>
 
 </resources>
